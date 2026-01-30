@@ -1,0 +1,715 @@
+//Press a button to choose your path
+//See the README file for more information
+
+/* VARIABLES */
+let enterButton;
+let a1Button;
+let a2Button;
+let b1Button;
+//let s3b1Button;
+let b2Button;
+let cat;
+let exit;
+let fox1;
+let fox2;
+let fox3;
+let continue1;
+let car1;
+let car2;
+let car3;
+let car4;
+let car5;
+let car6;
+let car7;
+let continue2;
+let continue3;
+let continue4;
+let continue5;
+let continue6;
+let screen = 0;
+let coverImg;
+let roadImg;
+let talk1Img;
+let talk2Img;
+let mazeImg;
+let maze;
+let walls; 
+let pc1Img
+let pc2Img
+let pc3Img
+let pc4Img
+let pc5Img
+let pc6Img
+let pc7Img
+let pc8Img
+let pc9Img
+let pc10Img 
+let pc1
+let pc2
+let pc3
+let pc4
+let pc5
+let pc6
+let pc7
+
+function preload(){
+  coverImg = loadImage("assets/cover.jpg");
+  roadImg = loadImage("assets/road.jpg");
+  talk1Img = loadImage("assets/talk1.jpg");
+   talk2Img = loadImage("assets/talk2.jpg");
+  mazeImg = loadImage("assets/Maze.PNG");
+  //catImg = loadImage("assets/Cat.PNG");
+  catImg = loadImage("assets/catf.PNG");
+  //foxImg = loadImage("assets/Fox.PNG");
+  foxImg = loadImage("assets/Foxf.PNG");
+  pc1Img = loadImage("assets/pc1.PNG");
+  pc2Img = loadImage("assets/pc2.PNG");
+  pc3Img = loadImage("assets/pc3.PNG");
+  pc4Img = loadImage("assets/pc4.PNG");
+  pc5Img = loadImage("assets/pc5.PNG");
+  pc6Img = loadImage("assets/pc6.PNG");
+  pc7Img = loadImage("assets/pc7.PNG");
+  pc8Img = loadImage("assets/pc8.PNG");
+  pc9Img = loadImage("assets/pc9.JPG");
+  pc10Img = loadImage("assets/pc10.PNG"); 
+  
+}
+
+/* SETUP RUNS ONCE */
+function setup() {
+  createCanvas(500, 500);
+  textAlign(CENTER);
+  //textSize(20);
+  noStroke();
+
+  // Set up the home screen
+  background(255, 161, 230);
+  //mazeImg.resize(500, 500)
+  //catImg.resize(75, 75)
+  catImg.resize(35, 35);
+  foxImg.resize(45, 45);
+  coverImg.resize(500, 500);
+ // pc1Img.resize(50, 50);
+  image(coverImg, 0, 0);
+  
+  textSize(40);
+  text(
+    "A Cat's Journey",
+    width / 2,
+    height / 2 - 90
+  ); 
+  textSize(20);
+  text(
+    "click 'start' to begin",
+    width / 2,
+    height / 2 - 60
+  );
+  
+  // Create buttons for all screens
+enterButton = new Sprite(width/2,height/2 + 80);
+//a1Button = new Sprite(width/2 - 50,height/2 + 100);
+  a1Button = new Sprite(-200,-200);
+//a2Button = new Sprite(width/2 + 50,height/2 + 100);
+  a2Button = new Sprite(-500,-500);
+   b1Button = new Sprite(-200,-300);
+   //s3b1Button = new Sprite(-200,-200);
+   b2Button = new Sprite(-500,-500);
+  cat = new Sprite(catImg, -1500,-400);
+   exit = new Sprite(-900,-500);
+  fox1 = new Sprite(foxImg,-500,-600);
+  fox2 = new Sprite(foxImg,-500,-700);
+  fox3 = new Sprite(foxImg,-500,-800);
+   continue1 = new Sprite(-500,-900);
+  car1 = new Sprite(-500,-1000);
+  car2 = new Sprite(-400,-500);
+  car3 = new Sprite(-300,-500);
+  car4 = new Sprite(-600,-500);
+   car5 = new Sprite(-700,-500);
+   car6 = new Sprite(-800,-500);
+   car7 = new Sprite(-1300,-500);
+   continue2 = new Sprite(-1100,-500);
+  continue3 = new Sprite(-500,-1100);
+  continue4 = new Sprite(-400,-700);
+   continue5 = new Sprite(-800,-1000);
+  continue6 = new Sprite(-900,-1200);
+ // maze = new Sprite(mazeImg, -500,-500);
+ // pc1Img.resize(250, 90)
+  //pc1.scale = 0.01;
+  pc1 = new Sprite(pc1Img, -1000,-500);
+  pc1.scale = 0.26;
+
+  pc2 = new Sprite(pc2Img, -700,-700);
+  pc2.scale = 0.247;
+
+  pc3 = new Sprite(pc3Img, -800,-800);
+  pc3.scale = 0.247;
+
+  pc4 = new Sprite(pc4Img, -900,-900);
+  pc4.scale = 0.247;
+
+  pc5 = new Sprite(pc5Img, -900,-900);
+  pc5.scale = 0.247;
+
+  pc6 = new Sprite(pc6Img, -800,-900);
+  pc6.scale = 0.247;
+
+  pc7 = new Sprite(pc7Img, -1100,-900);
+  pc7.scale = 0.247;
+
+  pc8 = new Sprite(pc8Img, -1100,-1300);
+  pc8.scale = 0.247;
+
+  pc9 = new Sprite(pc9Img, -1300,1100);
+  pc9.scale = 0.247;
+
+  pc10 = new Sprite(pc10Img, -1200,1100);
+  pc10.scale = 0.247;
+}
+
+/* DRAW LOOP REPEATS */
+function draw() {
+  if (screen == 3){
+//background("blue");
+     background(183, 255, 163);
+    fox1move();
+    fox2move();
+    fox3move();
+   car1move();
+  // background("mazeImg");
+   //mazeImg.resize(500, 500)
+   //image(mazeImg, 0, 0);
+  }
+   //car1move();
+    catmove();
+  //fox1move();
+  
+ // background(255, 161, 230);
+  
+  // Display enter button
+  enterButton.w = 100;
+  enterButton.h = 50;
+  enterButton.collider = "k";
+  enterButton.color = "yellow";
+  enterButton.text = "Start";
+
+  // Check enter button
+if (enterButton.mouse.presses()) {
+  print("pressed");
+
+  showIntro();
+
+  screen = 1;
+}
+
+if (screen == 1) {
+  if (a1Button.mouse.presses()){
+  print("Display screen 2");
+    screen = 2; 
+   showMazeEx();
+    
+  } /* else if (a2Button.mouse.presses()){
+    print("display screen 5")
+    screen = 5;
+    showScreen5();
+    
+  } */
+}
+  if (screen == 2){
+    if (b1Button.mouse.presses()){
+      print("screen 3");
+       screen = 3; 
+      // catmove();
+           showMaze();
+      // catmove();
+    }
+     } 
+    
+//} if (player.collides(avoider1)
+   if (screen == 3){
+     //switch the two "if cat" statements when done with the cars 
+      if (cat.mouse.presses()){
+     //if (cat.collides(exit)){
+        print("roadEx");
+         screen = 4;
+         roadEx();
+     } else if (cat.collides(fox1) || cat.collides(fox2) || cat.collides(fox3)){
+       screen = 20;
+       losescreen();
+       // ending2();
+     }
+    }
+  if (screen == 4){
+    if (continue1.mouse.presses()){
+      print("road");
+       screen = 5;
+       road();
+     } 
+  }
+  if (screen == 5){
+    if (cat.mouse.presses()){
+      print("road");
+       screen = 6;
+       endingStart();
+     } 
+  }
+  if (screen == 6){
+    if (continue2.mouse.presses()){
+      print("road");
+       screen = 7;
+       cutscreen1();
+     } 
+  }
+  if (screen == 7){
+    if (continue3.mouse.presses()){
+      print("road");
+       screen = 8;
+       cutscreen2();
+     } 
+  } 
+ 
+  if (screen == 8){
+    if (continue4.mouse.presses()){
+      print("road");
+       screen = 9;
+       cutscreen3();
+     } 
+  }
+   if (screen == 9){
+    if (continue5.mouse.presses()){
+      print("road");
+       screen = 10;
+       cutscreen4();
+     } 
+  }
+  if (screen == 10){
+    if (continue6.mouse.presses()){
+      print("road");
+       screen = 11;
+       ending2();
+     } 
+  } 
+
+  // background(255, 161, 230);
+}
+  
+
+
+/* FUNCTIONS TO DISPLAY SCREENS */
+
+function showIntro(){
+  background(187, 233, 237);
+  
+  talk1Img.resize(500, 500);
+  image(talk1Img, 0, 0);
+  
+  text("Oh no, it looks like I wandered too", width / 2 + 72, height / 2 + 50);
+   text("far away from home today! My", width / 2 + 72, height / 2 + 70);
+  text("owners will be worried if I don’t ", width / 2 + 72, height / 2 + 90);
+  text("return, and there’s no way I could", width / 2 + 72, height / 2 + 110);
+  text("survive living in the forest. I need", width / 2 + 72, height / 2 + 130);
+  text("to start making my way back.", width / 2 + 72, height / 2 + 150);
+  
+  enterButton.pos = {x: -100, y: -100};
+
+  a1Button.pos = {x: width/2 + 72, y: height/2 + 193};
+  a1Button.w = 110;
+  a1Button.h = 50;
+  a1Button.collider = "k";
+  a1Button.color = "yellow";
+  a1Button.text = "continue";
+
+  //b1Button.pos = {x: -100, y: -100};
+  b1Button.w = 100;
+  b1Button.h = 50;
+  b1Button.collider = "k";
+  b1Button.color = "yellow";
+  b1Button.text = "continue"; 
+
+ // b2Button.pos = {x: -150, y: -100};
+  b2Button.w = 100;
+  b2Button.h = 50;
+  b2Button.collider = "k";
+  b2Button.color = "yellow";
+  b2Button.text = "Right"; 
+  
+  //cat.pos = {x: -150, y: -100};
+   cat.collider = "d";
+  
+  //exit.pos = {x: -650, y: -600};
+  exit.w = 40;
+  exit.h = 40;
+  exit.collider = "k";
+  exit.color = "red";
+  exit.text = "exit"
+
+ // fox1.pos = {x: -150, y: -100};
+  fox1.collider = "k";
+
+  //fox2.pos = {x: -150, y: -100};
+  fox2.collider = "k";
+
+  //fox3.pos = {x: -150, y: -100};
+  fox3.collider = "k";
+
+  //continue1.pos = {x: -150, y: -100};
+    continue1.w = 100;
+    continue1.h = 50;
+    continue1.collider = "k";
+    continue1.color = "red";
+    continue1.text = "continue"
+
+  //car1.pos = {x: -150, y: -100};
+  car1.w = 50;
+    car1.h = 50;
+    car1.collider = "k";
+    car1.color = "silver";
+  
+  //car2.pos = {x: -150, y: -100};
+  car2.w = 50;
+  car2.h = 50;
+  car2.collider = "k";
+  car2.color = "silver";
+
+  //car3.pos = {x: -150, y: -100};
+  car3.w = 50;
+  car3.h = 50;
+  car3.collider = "k";
+  car3.color = "silver";
+
+  //car4.pos = {x: -200, y: -200};
+  car4.w = 50;
+  car4.h = 50;
+  car4.collider = "k";
+  car4.color = "silver";
+
+  //car5.pos = {x: -250, y: -300};
+  car5.w = 50;
+  car5.h = 50;
+  car5.collider = "k";
+  car5.color = "silver";
+
+ // car6.pos = {x: -150, y: -100};
+  car6.w = 50;
+  car6.h = 50;
+  car6.collider = "k";
+  car6.color = "silver";
+
+  //car7.pos = {x: -150, y: -100};
+  car7.w = 50;
+  car7.h = 50;
+  car7.collider = "k";
+  car7.color = "silver";
+
+ // continue2.pos = {x: -150, y: -100};
+  continue2.w = 100;
+  continue2.h = 50;
+  continue2.collider = "k";
+  continue2.color = "red";
+  continue2.text = "continue"
+  
+ // continue3.pos = {x: -150, y: -100};
+  continue3.w = 100;
+  continue3.h = 50;
+  continue3.collider = "k";
+  continue3.color = "red";
+  continue3.text = "continue"
+  
+ // continue4.pos = {x: -150, y: -150};
+  continue4.w = 100;
+  continue4.h = 50;
+  continue4.collider = "k";
+  continue4.color = "red";
+  continue4.text = "continue" 
+  
+ // continue5.pos = {x: -150, y: -150};
+  continue5.w = 100;
+  continue5.h = 50;
+  continue5.collider = "k";
+  continue5.color = "red";
+  continue5.text = "continue" 
+
+  //continue6.pos = {x: -150, y: -150};
+  continue6.w = 100;
+  continue6.h = 50;
+  continue6.collider = "k";
+  continue6.color = "red";
+  continue6.text = "continue"
+  
+ // maze.pos = {x: -500, y: -500};
+ // maze.collider = "n";
+
+  //pc1.pos = {x: -200, y: -200};
+   pc1.collider = "s";
+   pc2.collider = "s";
+  pc3.collider = "s";
+  pc4.collider = "s";
+  pc5.collider = "s";
+  pc6.collider = "s";
+  pc7.collider = "s";
+  pc8.collider = "s";
+  pc9.collider = "s";
+  pc10.collider = "s";
+}
+
+function showMazeEx(){
+  background(78, 222, 73);
+  talk2Img.resize(500, 500);
+  image(talk2Img, 0, 0);
+ // background("purple");
+   text("I’ll need to make it through the", width / 2 + 72, height / 2 + 57);
+   text("forest first! In order to get out,", width / 2 + 72, height / 2 + 77);
+  text("I’ll need to find the correct path", width / 2 + 72, height / 2 + 97);
+  text("while avoiding being caught by", width / 2 + 72, height / 2 + 117);
+  text("the foxes.", width / 2 + 72, height / 2 + 137);
+  
+   a1Button.pos = {x: -100, y: -100};
+  a2Button.pos = {x: -150, y: -100};
+  b1Button.pos = {x: width/2 + 72, y: height/2 + 186};
+  // b2Button.pos = {x: width/2 + 75, y: height/2 +100};
+   //s3b1Button.pos = {x: width/2 - 50, y: height/2 + 50};
+}
+
+function showMaze(){
+  background("lavender");
+ // mazeImg.resize(500, 500)
+  //image(mazeImg, 0, 0);
+   text("I'll add the maze tommorow,", width / 2, height / 2 - 100);
+   text("It's pretty late for me so", width / 2, height / 2 - 80);
+  text("no time for me today.", width / 2, height / 2 - 60);
+   text("click the blue circle for the rest", width / 2, height / 2 - 40);
+  
+ // maze.pos = {x: width/2, y: height/2};
+  cat.pos = {x: 25, y: 24};
+  pc1.pos = {x: 88, y: 105};
+  pc2.pos = {x: 326, y: 41};
+  pc3.pos = {x: 483, y: 80};
+  pc4.pos = {x: 367, y: 149};
+  pc5.pos = {x: 256, y: 210};
+  pc6.pos = {x: 167, y: 270};
+  pc7.pos = {x: 77, y: 313};
+  pc8.pos = {x: 166, y: 355};
+  pc9.pos = {x: 256, y: 393};
+  pc10.pos = {x: 380, y: 360};
+  exit.pos = {x: 465, y: 460};
+  fox1.pos = {x: 211, y: 26};
+  //fix fox2 pos
+  //fox2.pos = {x: 85, y: 396};
+  fox2.pos = {x: 85, y: 471};
+ fox3.pos = {x: 299, y: 471};
+   b1Button.pos = {x: -200, y: -100};
+  b2Button.pos = {x: -250, y: -100};
+  
+}
+
+function losescreen(){
+  background("red");
+ // mazeImg.resize(500, 500)
+  //image(mazeImg, 0, 0);
+   text("you lost", width / 2, height / 2 - 100);
+
+ // maze.pos = {x: width/2, y: height/2};
+  cat.pos = {x: -2000, y: -1000};
+  pc1.pos = {x: -2500, y: -1000};
+  pc2.pos = {x: -2500, y: -1000};
+  pc3.pos = {x: -2500, y: -1000};
+  pc4.pos = {x: -2500, y: -1000};
+  pc5.pos = {x: -2500, y: -1000};
+  pc6.pos = {x: -2500, y: -1000};
+  pc7.pos = {x: -2500, y: -1000};
+  pc8.pos = {x: -2500, y: -1000};
+  pc9.pos = {x: -2500, y: -1000};
+  pc10.pos = {x: -2500, y: -1000};
+  exit.pos = {x: -2500, y: -1000};
+  fox1.pos = {x: -2500, y: -1000};
+  //fix fox2 pos
+  //fox2.pos = {x: 85, y: 396};
+  fox2.pos = {x: -2500, y: -1000};
+ fox3.pos = {x: -2500, y: -1000};
+   b1Button.pos = {x: -200, y: -100};
+  b2Button.pos = {x: -250, y: -100};
+
+}
+
+function roadEx(){
+  background(255, 128, 162);
+   text("I’ve made it out of the forest! Next", width / 2, height / 2 - 100);
+   text("I’ll need to cross the road. I’m", width / 2, height / 2 - 80);
+  text("scared, but I know I can’t give up.", width / 2, height / 2 - 60);
+   text("In order to safely cross, I’ll need", width / 2, height / 2 - 40);
+  text("to get from one side to the other", width / 2, height / 2 - 20);
+  text("without being hit by the cars.", width / 2, height / 2);
+   text("Wish me luck!", width / 2, height / 2 + 20);
+
+  continue1.pos = {x: width/2, y: height/2 + 100};
+  cat.pos = {x: -1500, y: -1000};
+  exit.pos = {x: -150, y: -100};
+  fox1.pos = {x: -1200, y: -1000};
+  fox2.pos = {x: -1100, y: -1100};
+  fox3.pos = {x: -1300, y: -1200};
+   b1Button.pos = {x: -100, y: -100};
+  b2Button.pos = {x: -150, y: -100};
+  pc1.pos = {x: -1000, y: -500};
+  pc2.pos = {x: -700, y: -700};
+  pc3.pos = {x: -800, y: -800};
+  pc4.pos = {x: -900, y: -900};
+  pc5.pos = {x: -900, y: -900};
+  pc6.pos = {x: -800, y: -900};
+  pc7.pos = {x: -1100, y: -900};
+  pc8.pos = {x: -1100, y: -1300};
+  pc9.pos = {x: -1300, y: 1100};
+  pc10.pos = {x: -1200, y: 1100};
+}
+
+function road(){
+  background(176, 255, 219)
+  text("no time again so click on the blue circle.", width / 2, height / 2 - 100);
+   text("this is the crossy road btw", width / 2, height / 2 - 80);
+
+  roadImg.resize(500, 500)
+  image(roadImg, 0, 0);
+
+  cat.pos = {x: 25, y: 25};
+  car1.pos = {x: 80, y: 25};
+  car2.pos = {x: 140, y: 25};
+  car3.pos = {x: 200, y: 25};
+  car4.pos = {x: 290, y: 25};
+  car5.pos = {x: 350, y: 25};
+  car6.pos = {x: 410, y: 25};
+  car7.pos = {x: 470, y: 25};
+  a1Button.pos = {x: -100, y: -100};
+  a2Button.pos = {x: -150, y: -100};
+  continue1.pos = {x: -150, y: -100};
+
+ // car1.vel.y = 5;
+}
+
+function endingStart(){
+  background(176, 255, 219)
+  text("I’m back in my neighborhood, I should", width / 2, height / 2 - 120);
+   text("be able to get home easily from here now.", width / 2, height / 2 - 100);
+
+  cat.pos = {x: -600, y: -600};
+  car1.pos = {x: -600, y: -600};
+  car2.pos = {x: -600, y: -600};
+  car3.pos = {x: -600, y: -600};
+  car4.pos = {x: -600, y: -600};
+  car5.pos = {x: -600, y: -600};
+  car6.pos = {x: -600, y: -600};
+  car7.pos = {x: -600, y: -600};
+  continue2.pos = {x: width/2, y: height/2 + 100};
+  }
+
+function cutscreen1(){
+  background(176, 255, 219)
+  text("cutscreen part 1 (will be a drawing in bg)", width / 2, height / 2 - 120);
+
+  continue3.pos = {x: width/2, y: height/2 + 100};
+  // continue3.pos = {x: -600, y: -600};
+  continue2.pos = {x: -600, y: -600};
+  }
+
+function cutscreen2(){
+  background(176, 255, 219)
+  text("cutscreen part 2 (will be a drawing in bg)", width / 2, height / 2 - 120);
+
+  continue3.pos = {x: -600, y: -600};
+  continue4.pos = {x: width/2, y: height/2 + 100};
+  }
+
+ function cutscreen3(){
+  background(176, 255, 219)
+  text("cutscreen part 3 (will be a drawing in bg)", width / 2, height / 2 - 120);
+
+    continue4.pos = {x: -600, y: -600};
+  continue5.pos = {x: width/2, y: height/2 + 100};
+
+  }
+
+function cutscreen4(){
+  background(176, 255, 219)
+  text("cutscreen part 4 (will be a drawing in bg)", width / 2, height / 2 - 120);
+
+   continue5.pos = {x: -600, y: -600};
+  continue6.pos = {x: width/2, y: height/2 + 100};
+
+  }
+ 
+function ending2(){
+  background(176, 255, 219)
+  text("I’ve made it home! Thank you for your", width / 2, height / 2 - 120);
+   text("help, and congrats on beating the", width / 2, height / 2 - 100);
+  text("game! Remember to never lose hope when", width / 2, height / 2 - 80);
+  text("trying to achieve a goal, keep trying", width / 2, height / 2 - 60);
+  text("until you reach it!", width / 2, height / 2 - 40);
+
+  continue6.pos = {x: -50, y: -50};
+
+  } 
+
+function catmove(){
+  if (kb.pressing("left")) {
+    cat.vel.x = -3;
+  } else if (kb.pressing("right")) {
+    cat.vel.x = 3; 
+  } else if (kb.pressing("down")) {
+        cat.vel.y = 3;
+    } else if (kb.pressing("up")) {
+        cat.vel.y = -3;
+    } else {
+    cat.vel.x = 0;
+    cat.vel.y = 0;
+  } 
+
+  //if cat moves off screen
+  if (cat.y < 10 && -10 < cat.y) {
+    cat.y = 20;
+  } else if (cat.y > 480 && cat.y < 520) {
+    cat.y = 480;
+  }
+
+  if (cat.x < 20 && -10 < cat.x) {
+    cat.x = 20;
+  } else if (cat.x > 480 && cat.y < 520) {
+    cat.x = 480;
+  }
+}  
+
+function fox1move(){
+  if(fox1.y < 27) {
+    fox1.vel.y = 3;
+  } else if(fox1.y > 227) {
+    fox1.vel.y = -3;
+} 
+} 
+
+function fox2move(){
+  if(fox2.y > 470 && fox2.y < 472 && fox2.x < 86) {
+    fox2.vel.y = -3;
+    fox2.vel.x = 0;
+  } else if(fox2.y < 400 && fox2.x < 86) {
+    fox2.vel.y = 0;
+    fox2.vel.x = 3;
+} else if(fox2.y < 400 && fox2.x > 180) {
+      fox2.vel.y = 3;
+    fox2.vel.x = 0;
+  } else if(fox2.y > 470 && fox2.y < 472 && fox2.x > 180) {
+      fox2.vel.y = 0;
+    fox2.vel.x = -3;
+  } 
+} 
+
+function fox3move(){
+  if(fox3.y < 194) {
+    fox3.vel.y = 4;
+  } else if(fox3.y > 470) {
+    fox3.vel.y = -4;
+} 
+} 
+
+function car1move(){
+  if(car1.y < 24){
+  car1.vel.y = 0;
+  } else if(car1.y = 25) {
+    car1.vel.y = 6;
+  }
+} 
